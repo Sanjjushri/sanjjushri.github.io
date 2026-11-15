@@ -3,6 +3,7 @@ Date: 2026-04-10
 Category: GenAI
 Tags: GenAI, AI-agents, LLM, startups, directory
 Slug: ai-agent-directory-few-shots-llm-models
+Status: draft
 
 The AI agent ecosystem is growing fast. Here's a quick directory of notable AI startups and a couple of few-shot LLM models worth knowing about. Two lines each — just enough to know what they do and why they matter.
 

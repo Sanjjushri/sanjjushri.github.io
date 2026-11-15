@@ -3,6 +3,7 @@ Date: 2026-01-10
 Category: Announcement
 Tags: GenAI, LLM, machine-learning, deep-learning, announcement
 Slug: my-genai-blogs
+Status: draft
 
 ## Why GenAI?
 
