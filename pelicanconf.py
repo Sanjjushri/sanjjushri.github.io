@@ -36,15 +36,21 @@ AUTHOR_FEED_RSS = None
 # Pages
 DISPLAY_PAGES_ON_MENU = True
 
+# Menu links (rendered in the left sidebar, not the top nav)
+MAIN_MENU = False
+MENUITEMS = (
+    ('Archives', '/archives.html'),
+    ('Categories', '/categories.html'),
+)
+
 # Social widget
 SOCIAL = (
     ("github", "https://github.com/sanjjushri"),
     ("linkedin", "https://www.linkedin.com/in/sanjjushri/"),
     ("substack", "https://articlevil.substack.com/"),
-    #("python", " "),
 )
 
 DEFAULT_PAGINATION = 10
 
 # Uncomment following line if you want document-relative URLs when developing
-# RELATIVE_URLS = True1
+# RELATIVE_URLS = True
