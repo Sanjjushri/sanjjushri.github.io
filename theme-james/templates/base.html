@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="{{ DEFAULT_LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>{% block title %}{{ SITENAME }}{% endblock %}</title>
+  {% block meta %}
+  <meta name="author" content="{{ AUTHOR }}">
+  <meta name="description" content="{{ SITE_DESCRIPTION }}">
+  {% endblock %}
+  <link rel="stylesheet" href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/main.css">
+  {% if FEED_ALL_ATOM %}<link rel="alternate" type="application/atom+xml" title="{{ SITENAME }}" href="{{ FEED_DOMAIN }}/{{ FEED_ALL_ATOM }}">{% endif %}
+  {% if GOATCOUNTER %}<script data-goatcounter="https://{{ GOATCOUNTER }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>{% endif %}
+</head>
+<body class="layout-{% block layout %}page{% endblock %}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header magazine-header">
+    <div class="wrapper masthead">
+      <a class="brand" href="{{ SITEURL }}/" aria-label="{{ SITENAME }} home">
+        <span class="brand-mark" aria-hidden="true">{{ BRAND_MARK }}</span>
+        <span class="brand-copy">
+          <span class="brand-name">{{ SITENAME }}</span>
+          <span class="brand-description">{{ SITE_TAGLINE }}</span>
+        </span>
+      </a>
+      <nav class="editorial-nav" aria-label="Main navigation">
+        <a href="{{ SITEURL }}/"{% if output_file == 'index.html' %} aria-current="page"{% endif %}>Writing</a>
+        <a href="{{ SITEURL }}/search.html"{% if output_file == 'search.html' %} aria-current="page"{% endif %}>Search</a>
+        <a href="{{ SITEURL }}/archives.html"{% if output_file == 'archives.html' %} aria-current="page"{% endif %}>Archives</a>
+        <a href="{{ SITEURL }}/categories.html"{% if output_file == 'categories.html' %} aria-current="page"{% endif %}>Categories</a>
+        {% for p in pages %}<a href="{{ SITEURL }}/{{ p.url }}"{% if page is defined and page.url == p.url %} aria-current="page"{% endif %}>{{ p.title }}</a>{% endfor %}
+        {% if FEED_ALL_ATOM %}<a class="nav-rss" href="{{ FEED_DOMAIN }}/{{ FEED_ALL_ATOM }}">RSS <span aria-hidden="true">↗</span></a>{% endif %}
+      </nav>
+    </div>
+  </header>
+  <main class="page-content" id="main-content" aria-label="Content" tabindex="-1">
+    <div class="wrapper">{% block content %}{% endblock %}</div>
+  </main>
+  <footer class="site-footer magazine-footer">
+    <div class="wrapper footer-inner">
+      <div>
+        <a class="footer-name" href="{{ SITEURL }}/">{{ SITENAME }}</a>
+        <p>{{ SITE_DESCRIPTION }}</p>
+      </div>
+      <div class="footer-links">
+        {% for p in pages %}<a href="{{ SITEURL }}/{{ p.url }}">{{ p.title }}</a>{% endfor %}
+        {% if FEED_ALL_ATOM %}<a href="{{ FEED_DOMAIN }}/{{ FEED_ALL_ATOM }}">RSS feed</a>{% endif %}
+        <span>© {{ COPYRIGHT_YEAR }} {{ COPYRIGHT_NAME }}</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

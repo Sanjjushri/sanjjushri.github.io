@@ -1,0 +1,33 @@
+{% macro card(article, featured=False) -%}
+{%- set read_minutes = (article.content|striptags|wordcount // 200) + 1 -%}
+{%- set cover = article.metadata.get('cover') -%}
+<article class="story-card{% if featured %} story-card--featured{% endif %}">
+  <a class="story-link" href="{{ SITEURL }}/{{ article.url }}" aria-labelledby="{{ article.slug }}-title">
+    <div class="story-media{% if not cover %} story-media--empty{% endif %}">
+      {%- if cover -%}
+        <img src="{{ SITEURL }}/{{ cover }}" alt="" decoding="async"{% if featured %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+      {%- else -%}
+        <span class="image-placeholder" aria-hidden="true">Field notes.</span>
+      {%- endif -%}
+      <span class="media-corner media-corner--top" aria-hidden="true"></span>
+      <span class="media-corner media-corner--bottom" aria-hidden="true"></span>
+    </div>
+    <div class="story-body">
+      <div class="story-meta">
+        <time datetime="{{ article.date.isoformat() }}">{{ article.date.strftime('%b %d, %Y') }}</time>
+        <span class="meta-dot" aria-hidden="true">·</span>
+        <span>{{ read_minutes }} min read</span>
+      </div>
+      <h3 class="story-title" id="{{ article.slug }}-title">{{ article.title|striptags }}</h3>
+      {%- set summary = article.summary|striptags|trim -%}
+      {%- if summary %}<p class="story-summary">{{ summary|truncate(155) }}</p>{% endif -%}
+      <div class="story-bottom">
+        <div class="story-tags">
+          {%- for tag in (article.tags or [])[:2] -%}<span class="topic-tag">{{ tag }}</span>{%- endfor -%}
+        </div>
+        <span class="story-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  </a>
+</article>
+{%- endmacro %}

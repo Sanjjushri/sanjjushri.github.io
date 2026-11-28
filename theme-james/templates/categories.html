@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Categories &ndash; {{ SITENAME }}{% endblock %}
+{% block content %}
+<section class="search-page">
+  <div class="archive-heading">
+    <div><p class="eyebrow">Browse by topic</p><h1>Categories</h1></div>
+    <span class="archive-count">{{ categories|length }} categories</span>
+  </div>
+  <div class="tag-filter">
+    {% for category, cat_articles in categories|sort(attribute='0.name') %}
+    <a class="topic-tag" href="{{ SITEURL }}/{{ category.url }}">{{ category }} <span>{{ cat_articles|length }}</span></a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Tags &ndash; {{ SITENAME }}{% endblock %}
+{% block content %}
+<section class="search-page">
+  <div class="archive-heading">
+    <div><p class="eyebrow">Browse by tag</p><h1>Tags</h1></div>
+    <span class="archive-count">{{ tags|length }} tags</span>
+  </div>
+  <div class="tag-filter">
+    {% for tag, tag_articles in tags|sort %}
+    <a class="topic-tag" href="{{ SITEURL }}/{{ tag.url }}">{{ tag }} <span>{{ tag_articles|length }}</span></a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

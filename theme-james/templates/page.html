@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title|striptags }} &ndash; {{ SITENAME }}{% endblock %}
+{% block content %}
+<article class="post reader-shell">
+  <header class="reader-header">
+    <h1 class="reader-title">{{ page.title }}</h1>
+  </header>
+  <div class="post-content">{{ page.content }}</div>
+</article>
+{% endblock %}

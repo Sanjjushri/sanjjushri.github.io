@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title|striptags }} &ndash; {{ SITENAME }}{% endblock %}
+{% block layout %}post{% endblock %}
+{% block meta %}
+<meta name="author" content="{{ article.author.name }}">
+<meta name="description" content="{{ article.summary|striptags|escape }}">
+<meta name="keywords" content="{{ article.tags|join(', ')|escape }}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ article.title|striptags|escape }}">
+<meta property="og:description" content="{{ article.summary|striptags|escape }}">
+{% if 'cover' in article.metadata %}<meta property="og:image" content="{{ SITEURL }}/{{ article.metadata['cover'] }}">{% endif %}
+{% endblock %}
+{% block content %}
+<article class="post h-entry reader-shell" itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="reader-header">
+    <a class="back-link" href="{{ SITEURL }}/#writing"><span aria-hidden="true">←</span> All writing</a>
+    <div class="reader-meta">
+      <time class="dt-published" datetime="{{ article.date.isoformat() }}" itemprop="datePublished">{{ article.date.strftime('%b %d, %Y') }}</time>
+      <span class="meta-dot" aria-hidden="true">·</span>
+      <span>{{ (article.content|striptags|wordcount // 200) + 1 }} min read</span>
+      <span class="reader-author">{{ article.author.name }}</span>
+    </div>
+    <h1 class="reader-title p-name" itemprop="name headline">{{ article.title }}</h1>
+    <div class="reader-tags">
+      <a href="{{ SITEURL }}/{{ article.category.url }}"><span class="topic-tag">{{ article.category }}</span></a>
+      {%- for tag in (article.tags or []) -%}<a href="{{ SITEURL }}/{{ tag.url }}"><span class="topic-tag">{{ tag }}</span></a>{%- endfor -%}
+    </div>
+  </header>
+  <div class="post-content e-content" itemprop="articleBody">{{ article.content }}</div>
+  <div class="reader-end"><span>Thanks for reading.</span><a href="{{ SITEURL }}/#writing">More from the notebook <span aria-hidden="true">→</span></a></div>
+  {% if GISCUS %}
+  <section class="post-comments" aria-label="Comments">
+    <script src="https://giscus.app/client.js"
+      data-repo="{{ GISCUS.repo }}"
+      data-repo-id="{{ GISCUS.repo_id }}"
+      data-category="{{ GISCUS.category }}"
+      data-category-id="{{ GISCUS.category_id }}"
+      data-mapping="pathname"
+      data-strict="1"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="transparent_dark"
+      data-lang="en"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async></script>
+  </section>
+  {% endif %}
+</article>
+{% endblock %}

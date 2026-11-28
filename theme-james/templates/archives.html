@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Archives &ndash; {{ SITENAME }}{% endblock %}
+{% block content %}
+<section class="search-page">
+  <div class="archive-heading">
+    <div><p class="eyebrow">Everything written</p><h1>Archives</h1></div>
+    <span class="archive-count">{{ dates|length }} entries</span>
+  </div>
+  <div class="post-content">
+    {% for year, year_articles in dates|groupby('date.year')|reverse %}
+    <h2>{{ year }}</h2>
+    <ul>
+      {% for article in year_articles %}
+      <li>{{ article.date.strftime('%b %d') }} &mdash; <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title|striptags }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

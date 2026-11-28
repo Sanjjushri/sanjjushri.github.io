@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "partial_card.html" import card %}
+{% block layout %}home{% endblock %}
+{% block content %}
+<div class="magazine-home">
+  {% if output_file == 'index.html' %}
+  <section class="magazine-intro" aria-labelledby="notebook-title">
+    <div class="intro-copy">
+      <p class="eyebrow"><span class="status-mark" aria-hidden="true"></span> {{ SITE_TAGLINE }}</p>
+      <h1 id="notebook-title">{{ SITENAME }}</h1>
+      <p class="intro-description">{{ SITE_DESCRIPTION }}</p>
+      <a class="intro-link" href="#writing">Explore the writing <span aria-hidden="true">↘</span></a>
+    </div>
+    <div class="notebook-index">
+      <span class="index-label">In the notebook</span>
+      <span class="index-count">{% if articles|length < 10 %}0{% endif %}{{ articles|length }}</span>
+      <span class="index-label">Published notes</span>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if articles %}
+  <section class="featured-section" id="writing" aria-labelledby="featured-heading">
+    <div class="section-bar">
+      <h2 class="section-label" id="featured-heading">{% if output_file == 'index.html' %}Latest entry{% elif category is defined %}{{ category }}{% elif tag is defined %}{{ tag }}{% else %}Entries{% endif %}</h2>
+      <span class="section-rule" aria-hidden="true"></span>
+      <span class="section-number">01</span>
+    </div>
+    {{ card(articles[0], featured=True) }}
+  </section>
+  {% if articles|length > 1 %}
+  <section class="archive-section" aria-labelledby="archive-heading">
+    <div class="archive-heading">
+      <div><p class="eyebrow">Ideas, tools &amp; observations</p><h2 id="archive-heading">From the notebook</h2></div>
+      <span class="archive-count">{{ articles|length - 1 }} more {% if articles|length == 2 %}entry{% else %}entries{% endif %}</span>
+    </div>
+    <div class="story-grid">
+      {% for article in articles[1:] %}{{ card(article) }}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% else %}
+  <p class="empty-notebook" id="writing">The first note is on its way.</p>
+  {% endif %}
+</div>
+{% endblock %}
