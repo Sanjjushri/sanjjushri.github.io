@@ -4,8 +4,7 @@ Category: GenAI
 Tags: GenAI, Claude-Code, LLM, agents, developer-tools
 Slug: claude-code-sub-agents-skills-mcp-and-hooks
 Status: published
-
-![claude-code2]({static}/images/claude-code2.png)
+Cover: images/claude-code2.png
 
 ## What is a sub agent?
 

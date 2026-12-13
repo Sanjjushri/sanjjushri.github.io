@@ -4,8 +4,7 @@ Category: GenAI
 Tags: GenAI, Claude-Code, LLM, agents, developer-tools
 Slug: claude-code-review-context-and-memory
 Status: published
-
-![claude-code1]({static}/images/claude-code1.png)
+Cover: images/claude-code1.png
 
 Claude gives you a summary when it finishes a task. That summary can be completely true and still leave out changes you would want to know about. Also, the session that wrote the code is not the best judge of it. So check every important change twice: read it yourself, then ask for a fresh review.
 

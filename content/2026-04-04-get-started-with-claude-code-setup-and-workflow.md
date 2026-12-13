@@ -4,8 +4,7 @@ Category: GenAI
 Tags: GenAI, Claude-Code, LLM, agents, developer-tools
 Slug: get-started-with-claude-code-setup-and-workflow
 Status: published
-
-![claude-code-0]({static}/images/claude-code-0.png)
+Cover: images/claude-code-0.png
 
 Claude Code is an AI coding tool from Anthropic. It reads your codebase, edits files, runs commands, and works with the developer tools you already use. The goal is simple: to help you get work done faster.
 
