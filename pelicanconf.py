@@ -1,6 +1,6 @@
 AUTHOR = 'Sanjjushri Varshini R'
-SITENAME = 'Sanjjushri'
-SITETITLE = 'Sanjjushri'
+SITENAME = 'Sanjjushri Varshini R'
+SITETITLE = 'Sanjjushri Varshini R'
 SITEURL = ""
 PATH = "content"
 TIMEZONE = 'Asia/Kolkata'
