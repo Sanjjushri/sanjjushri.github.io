@@ -3,7 +3,7 @@ Date: 2026-04-04
 Category: GenAI
 Tags: GenAI, Claude-Code, LLM, agents, developer-tools
 Slug: get-started-with-claude-code-setup-and-workflow
-Status: draft
+Status: published
 
 ![claude-code-0]({static}/images/claude-code-0.png)
 
