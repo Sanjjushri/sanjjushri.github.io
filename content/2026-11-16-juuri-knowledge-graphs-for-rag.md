@@ -1,14 +1,16 @@
-Title: Juuri - Knowledge Graphs for RAG, and Nothing Else
+Title: Juuri - Knowledge Graphs for RAG
 Date: 2026-11-16
 Category: GenAI
 Tags: GenAI, RAG, knowledge-graph, LLM, Python, open-source
-Slug: juuri-knowledge-graphs-for-rag-and-nothing-else
+Slug: juuri-knowledge-graphs-for-rag
 Status: published
 Cover: images/Juuri.png
 
 *By Sanjjushri Varshini Raju*
 
 *What it is, why it exists, and what you can do with it*
+
+![Juuri]({static}/images/Juuri.png)
 
 Ask a RAG system "Which team did MS Dhoni captain in 2016?" and it will fetch the passages that look most similar to your question. Some may talk about Chennai Super Kings, others about Rising Pune Supergiant. The language model then has to work out which one was true that year.
 
@@ -171,7 +173,7 @@ The name says a lot. Juuri means *root*, and the library focuses on one job: giv
 
 ## Links
 
-- Website — https://juuri.kactii.com/
-- PyPI — https://pypi.org/project/juuri/
-- GitHub — https://github.com/kactlabs/juuri
-- Documentation on DeepWiki — https://deepwiki.com/kactlabs/juuri
+- [Website](https://juuri.kactii.com/)
+- [PyPI](https://pypi.org/project/juuri/)
+- [GitHub](https://github.com/kactlabs/juuri)
+- [Documentation on DeepWiki](https://deepwiki.com/kactlabs/juuri)
