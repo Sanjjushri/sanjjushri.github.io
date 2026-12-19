@@ -5,8 +5,7 @@ Tags: GenAI, RAG, knowledge-graph, LLM, Python, open-source
 Slug: juuri-knowledge-graphs-for-rag
 Status: published
 Cover: images/Juuri.png
-
-*By Sanjjushri Varshini Raju*
+Author: Sanjjushri Varshini Raju
 
 *What it is, why it exists, and what you can do with it*
 
