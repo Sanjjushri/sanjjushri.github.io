@@ -1513,7 +1513,21 @@ body {
 
 .reader-shell .post-content img {
   display: block;
+  max-width: 100%;
+  height: auto;
   border-radius: 12px;
+}
+
+.reader-cover {
+  margin: 8px 0 0;
+}
+
+.reader-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: var(--surface);
 }
 
 .reader-shell .post-content > p:first-child img {

@@ -25,6 +25,11 @@
       <a href="{{ SITEURL }}/{{ article.category.url }}"><span class="topic-tag">{{ article.category }}</span></a>
       {%- for tag in (article.tags or []) -%}<a href="{{ SITEURL }}/{{ tag.url }}"><span class="topic-tag">{{ tag }}</span></a>{%- endfor -%}
     </div>
+    {%- if 'cover' in article.metadata -%}
+    <figure class="reader-cover">
+      <img src="{{ SITEURL }}/{{ article.metadata['cover'] }}" alt="" decoding="async" fetchpriority="high">
+    </figure>
+    {%- endif -%}
   </header>
   <div class="post-content e-content" itemprop="articleBody">{{ article.content }}</div>
   <div class="reader-end"><span>Thanks for reading.</span><a href="{{ SITEURL }}/#writing">More from the notebook <span aria-hidden="true">→</span></a></div>
