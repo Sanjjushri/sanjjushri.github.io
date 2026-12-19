@@ -48,8 +48,6 @@ Two extra settings are useful:
 - `memory: project` lets the sub agent remember things across conversations.
 - `skills:` preloads the skills you list by name. Here the whole skill loads into the sub agent's context.
 
----
-
 ## What is a skill?
 
 You may keep telling Claude your team's coding standards, how to format review comments, or how to write commit messages. A skill lets you explain it once.
@@ -94,8 +92,6 @@ Run it by typing `/pr-review`, or just ask "Review this PR" and Claude will pick
 - **Custom slash commands** are now part of skills. You can type `/name`, and Claude can also run either one when it recognises the situation. To stop Claude from running one on its own, add `disable-model-invocation: true` to its settings at the top of the file.
 
 If you find yourself explaining the same thing again and again, turn it into a skill.
-
----
 
 ## What is MCP?
 
@@ -155,8 +151,6 @@ Some services ask you to sign in. Type `/mcp` in a session to do that. A shared 
 Each connected server adds its tool names and instructions to your context, even when unused. Tool search is on by default, so the full tool definition stays out until Claude needs it. It is still good practice to disable servers you are not using.
 
 If a service has a command-line tool, such as `gh` for GitHub or `aws` for AWS, it is often lighter on context. You can also pair an MCP server with a skill that teaches Claude how to use its tools well.
-
----
 
 ## What are hooks?
 

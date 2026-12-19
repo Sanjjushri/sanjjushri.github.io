@@ -9,8 +9,6 @@ Author: Sanjjushri Varshini Raju
 
 *What it is, why it exists, and what you can do with it*
 
-![Juuri]({static}/images/Juuri.png)
-
 Ask a RAG system "Which team did MS Dhoni captain in 2016?" and it will fetch the passages that look most similar to your question. Some may talk about Chennai Super Kings, others about Rising Pune Supergiant. The language model then has to work out which one was true that year.
 
 Similarity search is good at finding related text. It does not, on its own, know who did what, when it was true, which document said so, or what caused what. A knowledge graph can hold exactly that. Juuri is a Python library built to add it to RAG.
